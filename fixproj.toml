@@ -1,6 +1,6 @@
 [general]
 name = "json"
-version = "0.10.0"
+version = "0.10.1"
 fix_version = "1.6.0"
 authors = ["tttmmmyyyy"]
 description = "Reads and writes JSON documents, either into a tree or straight into the values a program wants."

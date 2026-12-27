@@ -302,10 +302,10 @@ namespace Decoder {
     // * `span` - Where the name read from the document stands.
     // * `name` - The name to compare it against.
     is_named : Span -> String -> Decoder Bool;
-    is_named = |span, name| (
-        if span.escaped { Decoder { _run : |c| _named_escaped(span, name, c) } };
-        is_named_as_written(span, name)
-    );
+    is_named = |span, name| Decoder { _run : |c|
+        if span.escaped { _named_escaped(span, name, c) };
+        (is_named_as_written(span, name).@_run)(c)
+    };
 
     // Whether the bytes `span` stands on are `name`, taken as the document writes them.
     //
